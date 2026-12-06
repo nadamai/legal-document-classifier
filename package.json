@@ -59,7 +59,7 @@
   },
   "devDependencies": {
     "@types/node": "26.6.11",
-    "@vitest/browser-playwright": "5.1.1",
+    "@vitest/browser-playwright": "5.1.2",
     "husky": "^9.1.7",
     "playwright": "1.65.1",
     "prettier": "^3.9.10",
