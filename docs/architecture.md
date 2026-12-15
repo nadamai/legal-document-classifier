@@ -106,7 +106,7 @@ Update this tree when files are added or removed.
 
 ## Toolchain
 
-Chosen for speed. Installed, all pinned exact: `typescript` 7.0.2, `tsdown` 0.23.7, `rolldown` 1.3.0, `tsx` 4.23.15, `vitest` 5.1.0 with `@vitest/browser-playwright` 5.1.0, `vite` 8.3.5, `playwright` 1.64.1 and `@types/node`.
+Chosen for speed. Installed, all pinned exact: `typescript` 7.0.2, `tsdown` 0.23.10, `rolldown` 1.5.0, `tsx` 4.23.15, `vitest` 5.1.2 with `@vitest/browser-playwright` 5.1.2, `vite` 8.4.1, `playwright` 1.65.2 and `@types/node`.
 
 - **Type-checking: TypeScript 7** (`typescript@7`, pinned exact).
   - This is the native compiler written in Go, and its `tsc` is the Go binary. No Rust tool type-checks TypeScript.
@@ -124,7 +124,8 @@ Chosen for speed. Installed, all pinned exact: `typescript` 7.0.2, `tsdown` 0.23
   - A new weights file gets its chunk without any change to `loadWeights`; only `SUPPORTED_LANGUAGES` needs its code. A language without a file isn't in the table, so its import fails and `loadWeights` throws.
   - The path must keep a fixed folder and extension, with the variable as the file name only. Otherwise the plugins can't expand it.
   - Without the plugins, tsdown leaves the variable import untouched, and the built package throws for every language.
-  - Both plugins come from `rolldown/experimental` and may change between Rolldown releases. That's why `rolldown` is a direct dev dependency, pinned to the exact version tsdown uses (1.3.0).
+  - Both plugins come from `rolldown/experimental` and may change between Rolldown releases. That's why `rolldown` is a direct dev dependency, pinned to the exact version tsdown uses (1.5.0).
+  - With mismatched versions, npm installs two copies of Rolldown, and tsdown silently skips plugins that come from the other copy. The build passes without weights chunks, and only the e2e tests fail. `.github/dependabot.yml` groups the two packages, so they're updated in one pull request.
 - **tsx** runs TypeScript source: manual checks and `tools/*.ts`. It uses esbuild, so it doesn't depend on TypeScript's JavaScript API.
   - Plain `node` can't run `src/`, because relative imports have no extension.
   - A script must be inside an ES module package (this repo has `"type": "module"`), or top-level `await` fails.

@@ -6,4 +6,8 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 7
-  
+    groups:
+      tsdown:
+        patterns:
+          - "tsdown"
+          - "rolldown"
