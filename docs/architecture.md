@@ -6,7 +6,7 @@ Update this tree when files are added or removed.
 
 ```
 .
-├── .github/                 Dependabot config, plus workflows: CI, npm publish, dev-dependency auto-merge
+├── .github/                 Dependabot config, plus workflows: CI (with dev-dependency auto-merge), npm publish
 ├── .husky/pre-commit        typecheck, then Prettier on staged files
 ├── .vscode/settings.json    Python extension uses training/.venv
 ├── .prettierrc, .prettierignore
@@ -149,7 +149,7 @@ Chosen for speed. Installed, all pinned exact: `typescript` 7.0.2, `tsdown` 0.23
   - Never call `npx tsgo` in the hook. No `tsgo` binary is installed, so `npx` would look the name up on the npm registry. That fails today and blocks every commit. If someone ever publishes a package under that name, `npx` in a hook with no terminal would install it and run it without asking.
 - **CI** (`.github/workflows/ci.yml`): on pushes and pull requests to `main`, except changes to Markdown files or `.gitignore` alone. One job runs `prettier:check`, `typecheck` and `build`. A second job then installs only Chromium's headless shell, without `--with-deps` because the runner image already has its system libraries, and runs `npm test`. The publish workflow installs it the same way. Both use the current Node LTS.
 - **Publishing** (`.github/workflows/publish.yml`): a published GitHub release runs the same checks and tests, then `npm publish --provenance --access public`, which authenticates with npm's trusted publishing (OIDC).
-- **Dependency updates:** Dependabot opens weekly npm update PRs, waiting 7 days after each release (`.github/dependabot.yml`). PRs with `(deps-dev)` in the title are auto-merged by `.github/workflows/dependabot-automerge.yml`. Runtime dependencies aren't allowed at all.
+- **Dependency updates:** Dependabot opens weekly npm update PRs, waiting 7 days after each release (`.github/dependabot.yml`). PRs with `(deps-dev)` in the title are merged by the `automerge` job in `.github/workflows/ci.yml` once all CI tests pass. Runtime dependencies aren't allowed at all.
 - **Scripts:**
   - `typecheck` runs `tsc && tsc -p tools && tsc -p test`, and `build` runs `tsdown`.
   - `test` runs `npm run build`, then `vitest run`.
